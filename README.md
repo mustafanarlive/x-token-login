@@ -106,7 +106,7 @@ This extension is not affiliated with Twitter/X Corp. Use at your own risk. The 
 ## Support
 
 - Issues: GitHub Issues
-- Email: mustafanarcontact@gmail.com
+- Email: mustafanarlive@gmail.com
 
 ## License
 
