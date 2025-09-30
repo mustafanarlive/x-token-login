@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Token Login</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 400px;
+        height: 580px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: #000000;
+        color: #ffffff;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .container {
+        background: #0a0a0a;
+        height: 100%;
+        padding: 20px 18px;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .container::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .container::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+
+      .container::-webkit-scrollbar-thumb {
+        background: #2a2a2a;
+        border-radius: 3px;
+      }
+
+      .container::-webkit-scrollbar-thumb:hover {
+        background: #3a3a3a;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #1a1a1a;
+      }
+
+      .logo {
+        font-size: 36px;
+        margin-bottom: 8px;
+        font-weight: 700;
+        letter-spacing: -2px;
+        background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      h1 {
+        font-size: 24px;
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        margin-bottom: 4px;
+      }
+
+      .subtitle {
+        color: #666666;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+      }
+
+      .status-box {
+        background: #111111;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        border: 1px solid #1a1a1a;
+        transition: all 0.2s ease;
+      }
+
+      .status-box:hover {
+        border-color: #2a2a2a;
+      }
+
+      .status-header {
+        font-size: 10px;
+        color: #666666;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .token-display {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code",
+          "Courier New", monospace;
+        font-size: 12px;
+        color: #3b82f6;
+        word-break: break-all;
+        margin: 6px 0;
+        padding: 10px 12px;
+        background: #000000;
+        border-radius: 8px;
+        border: 1px solid #1a1a1a;
+        line-height: 1.4;
+        transition: all 0.2s ease;
+      }
+
+      .token-display:hover {
+        border-color: #2a2a2a;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        letter-spacing: -0.2px;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .btn-primary {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .btn-primary:hover {
+        background: #f5f5f5;
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #ffffff;
+        border: 1px solid #2a2a2a;
+      }
+
+      .btn-secondary:hover {
+        background: #111111;
+        border-color: #3a3a3a;
+      }
+
+      .btn-success {
+        background: #10b981;
+        color: #ffffff;
+      }
+
+      .btn-success:hover {
+        background: #059669;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      }
+
+      .btn-danger {
+        background: transparent;
+        color: #ef4444;
+        border: 1px solid #2a2a2a;
+      }
+
+      .btn-danger:hover {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: #ef4444;
+      }
+
+      .input-group {
+        margin-bottom: 16px;
+      }
+
+      .input-group label {
+        display: block;
+        font-size: 12px;
+        color: #666666;
+        margin-bottom: 8px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 12px 14px;
+        background: #111111;
+        border: 1px solid #1a1a1a;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 13px;
+        font-family: "SF Mono", "Monaco", "Courier New", monospace;
+        transition: all 0.2s ease;
+      }
+
+      .input-group input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        background: #000000;
+      }
+
+      .input-group input::placeholder {
+        color: #404040;
+      }
+
+      .message {
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        display: none;
+        animation: slideIn 0.3s ease;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+      }
+
+      .message.success {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #10b981;
+      }
+
+      .message.error {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #ef4444;
+      }
+
+      .message.info {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: #3b82f6;
+      }
+
+      .message.show {
+        display: block;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .divider {
+        height: 1px;
+        background: #1a1a1a;
+        margin: 16px 0;
+      }
+
+      .token-section {
+        display: none;
+      }
+
+      .token-section.active {
+        display: block;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #1a1a1a;
+        color: #404040;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .footer p:first-child {
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #666666;
+      }
+
+      .spinner {
+        display: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid currentColor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      .spinner.show {
+        display: inline-block;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .formatted-token {
+        background: #000000;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 8px;
+        border: 1px solid #1a1a1a;
+        transition: all 0.2s ease;
+      }
+
+      .formatted-token:hover {
+        border-color: #2a2a2a;
+      }
+
+      .formatted-token pre {
+        color: #3b82f6;
+        font-size: 11px;
+        margin: 0;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        font-family: "SF Mono", "Monaco", "Courier New", monospace;
+        line-height: 1.5;
+      }
+
+      #statusText {
+        color: #999999;
+        font-size: 14px;
+        line-height: 1.6;
+        letter-spacing: -0.2px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #statusText.connected {
+        color: #10b981;
+      }
+
+      #statusText.warning {
+        color: #f59e0b;
+      }
+
+      #statusText.error {
+        color: #ef4444;
+      }
+
+      #statusText.saved {
+        color: #3b82f6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">𝕏</div>
+        <h1>Token Login</h1>
+        <div class="subtitle">X (Twitter) Token Management</div>
+      </div>
+
+      <div class="message" id="message"></div>
+
+      <div class="status-box">
+        <div class="status-header">Status</div>
+        <div id="statusText">Please log in to X.com to retrieve tokens</div>
+      </div>
+
+      <!-- Ana Butonlar -->
+      <div id="mainSection">
+        <button class="btn btn-primary" id="getTokenBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+            />
+          </svg>
+          <span>Get Current Tokens</span>
+          <span class="spinner" id="getTokenSpinner"></span>
+        </button>
+
+        <button class="btn btn-secondary" id="manualBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+            />
+          </svg>
+          <span>Manual Token Entry</span>
+        </button>
+      </div>
+
+      <!-- Token Display -->
+      <div class="token-section" id="tokenDisplay">
+        <div class="status-header">Token Information</div>
+
+        <div class="input-group">
+          <label>CT0 Token:</label>
+          <div class="token-display" id="ct0Display">-</div>
+        </div>
+
+        <div class="input-group">
+          <label>Auth Token:</label>
+          <div class="token-display" id="authDisplay">-</div>
+        </div>
+
+        <div class="input-group">
+          <label>Formatted (ct0:auth):</label>
+          <div class="formatted-token">
+            <pre id="formattedDisplay">-</pre>
+          </div>
+        </div>
+
+        <button class="btn btn-success" id="copyFormattedBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+            />
+          </svg>
+          <span>Copy Formatted Token</span>
+        </button>
+
+        <button class="btn btn-primary" id="loginWithExtractedBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"
+            />
+          </svg>
+          <span>Login with These Tokens</span>
+        </button>
+
+        <div class="divider"></div>
+
+        <button class="btn btn-secondary" id="backFromDisplayBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+          <span>Go Back</span>
+        </button>
+      </div>
+
+      <!-- Manual Entry -->
+      <div class="token-section" id="manualSection">
+        <div class="status-header">Manual Token Entry</div>
+
+        <div class="input-group">
+          <label for="ct0Input">CT0 Token:</label>
+          <input
+            type="text"
+            id="ct0Input"
+            placeholder="Enter your ct0 token..."
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="authInput">Auth Token:</label>
+          <input
+            type="text"
+            id="authInput"
+            placeholder="Enter your auth_token..."
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="formattedInput">Or Formatted (ct0:auth):</label>
+          <input
+            type="text"
+            id="formattedInput"
+            placeholder="Enter in ct0:auth format..."
+          />
+        </div>
+
+        <button class="btn btn-primary" id="parseFormattedBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
+          </svg>
+          <span>Parse Formatted Token</span>
+        </button>
+
+        <button class="btn btn-success" id="loginManualBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+            />
+          </svg>
+          <span>Login</span>
+          <span class="spinner" id="loginSpinner"></span>
+        </button>
+
+        <div class="divider"></div>
+
+        <button class="btn btn-secondary" id="backFromManualBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+          <span>Go Back</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Alt Butonlar -->
+      <button class="btn btn-secondary" id="exportBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"
+          />
+        </svg>
+        <span>Export Tokens</span>
+      </button>
+
+      <button class="btn btn-danger" id="clearBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+          />
+        </svg>
+        <span>Clear Saved Tokens</span>
+      </button>
+
+      <div class="footer">
+        <p>X Token Login v1.0.0</p>
+        <p>Secure Token Management</p>
+      </div>
+    </div>
+
+    <!-- JavaScript dosyası ayrı olarak yükleniyor -->
+    <script src="popup.js"></script>
+  </body>
+</html>

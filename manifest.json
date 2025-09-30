@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Twitter Token Login for X - Token Login Manager",
+    "short_name": "X Token Login",
+    "version": "1.0",
+    "description": "Login to Twitter/X account using token. Auto login with saved tokens. Fast switch between multiple X accounts. Twitter token manager",
+    "permissions": [
+        "cookies",
+        "storage",
+        "clipboardWrite",
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "*://*.x.com/*",
+        "*://*.twitter.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "img/16.png",
+            "48": "img/48.png",
+            "128": "img/128.png"
+        }
+    }
+}
